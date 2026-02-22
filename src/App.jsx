@@ -2,39 +2,36 @@ import { useState } from "react";
 
 const App = () => {
   const [file, setFile] = useState(null);
-  const [isError, setIsError] = useState(false);
-  const [errorMsg, setErrorMsg] = useState("");
+  const [error, setError] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const handleFileChange = (event) => {
-    const selectedFile = event.target.files[0];
+  const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/gif"];
+
+  const handleFileChange = (e) => {
+    const selectedFile = e.target.files[0];
+
+    setError("");
     setIsSuccess(false);
+    setFile(null);
 
-    const allowedTypes = ["image/jpeg", "image/png", "image/gif"];
+    if (!selectedFile) return;
 
-    if (!allowedTypes.includes(selectedFile?.type)) {
-      setIsError(true);
-      setErrorMsg("Only JPEG, PNG and GIF images are allowed.");
+    if (!ALLOWED_TYPES.includes(selectedFile.type)) {
+      setError("Only JPEG, PNG and GIF images are allowed.");
       return;
     }
 
-    setIsError(false);
     setFile(selectedFile);
   };
 
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    if (isError) return;
-    setErrorMsg("");
-
     if (!file) {
-      setIsError(true);
-      setErrorMsg("Please select a file.");
+      setError("Please select a valid file first.");
       return;
     }
 
-    setIsError(false);
     setIsSuccess(true);
   };
 
@@ -47,10 +44,16 @@ const App = () => {
 
         <div className="card-body">
           <form onSubmit={handleSubmit}>
-            <input type="file" onChange={handleFileChange} />
+            <input
+              type="file"
+              accept="image/jpeg, image/png, image/gif"
+              onChange={handleFileChange}
+            />
 
-            {isError && <div className="error-text">{errorMsg}</div>}
-            {isSuccess && <div className="success-text">Valid File Type</div>}
+            {error && <div className="error-text">{error}</div>}
+            {isSuccess && (
+              <div className="success-text">Upload Successful!</div>
+            )}
 
             <button type="submit">Upload</button>
           </form>
