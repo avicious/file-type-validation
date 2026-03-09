@@ -31,7 +31,7 @@ The component follows a strict validation pipeline to ensure data integrity befo
 
 ### Basic Implementation:
 
-```jsx
+```javascript
 import FileValidationApp from "./FileValidationApp";
 
 function App() {
