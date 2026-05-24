@@ -2,6 +2,10 @@
 
 A robust, user-friendly React component designed to handle client-side file selection and MIME-type validation. This component ensures that users only upload specific image formats while providing immediate visual feedback.
 
+## Live Demo
+
+**Check out the live version of this project here:** [avicious.github.io/file-type-validation/](https://avicious.github.io/file-type-validation/)
+
 ## Features
 
 - **Filtered Selection**: Uses the HTML `accept` attribute to filter the user's file explorer by default.
